@@ -32,29 +32,29 @@ I already had this tool installed and knowing there's an official .deb package f
 #### Installing Debtap 
 
 The recommended way is to do it from AUR, in my case:
-```
+```bash
 yay -S debtap
 
 ```
 After installing you need to update the databases it uses to translate packages:
-```
+```bash
 sudo debtap -u
 
 ```
 #### Using it to package Autofirma
 
 The basic command for using debtap is:
-```
+```bash
 sudo debtap -o [output_directory] [package_path] 
 
 ```
 So in my case, that I had the package in the downloads folder the command was:
-```
+```bash
 debtap -o ~/Downloads/Autofirma_Linux_Debian ~/Downloads/Autofirma_Linux_Debian/autofirma_1_9.deb
 
 ```
 This will create the package that can be installed in Arch. To install it you simply do it with pacman like so:
-```
+```bash
 sudo pacman -U ~/Downloads/Autofirma_Linux_Debian/autofirma-1.9.0-1-any.pkg.tar.zst
 
 ```

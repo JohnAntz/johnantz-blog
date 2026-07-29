@@ -1,0 +1,171 @@
+---
+// src/components/CopyCodeButton.astro
+---
+
+<script is:inline>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('pre').forEach((codeBlock) => {
+    const code = codeBlock.querySelector('code');
+
+    if (!code) return;
+
+    // Prevent duplicates
+    if (codeBlock.previousElementSibling?.classList.contains('code-header')) {
+      return;
+    }
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-wrapper';
+
+    const header = document.createElement('div');
+    header.className = 'code-header';
+
+    const label = document.createElement('span');
+    label.className = 'code-label';
+
+    const language =
+    codeBlock.dataset.language ||
+    codeBlock.getAttribute('data-language');
+
+    label.textContent = language
+    ? language.charAt(0).toUpperCase() + language.slice(1)
+    : 'Code';
+
+    const button = document.createElement('button');
+    button.textContent = 'Copy';
+    button.className = 'copy-btn';
+    button.type = 'button';
+
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(code.innerText);
+
+      button.textContent = 'Copied!';
+
+      setTimeout(() => {
+        button.textContent = 'Copy';
+      }, 1500);
+    });
+
+    header.appendChild(label);
+    header.appendChild(button);
+
+    codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
+
+    wrapper.appendChild(header);
+    wrapper.appendChild(codeBlock);
+  });
+});
+</script>
+
+<style is:global>
+/* Wrapper */
+.code-wrapper {
+  margin: 1.75rem 0;
+  border-radius: 14px;
+  overflow: hidden;
+
+  background: #0f172a;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Header blends with code block */
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0.6rem 0.9rem;
+
+  background: #0f172a;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  font-family: system-ui, sans-serif;
+}
+
+/* Language label */
+.code-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+
+  color: #94a3b8;
+  text-transform: capitalize;
+}
+
+/* Copy button */
+.copy-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: system-ui, sans-serif;
+
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 120ms ease;
+}
+
+.copy-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  
+}
+
+.copy-btn:active {
+  transform: translateY(1px);
+}
+
+/* Remove spacing between header and pre */
+.code-header + pre {
+  margin-top: 0 !important;
+}
+
+/* Code block */
+.code-wrapper pre {
+  margin: 0 !important;
+  padding: 1rem 1.15rem !important;
+
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+
+  overflow-x: auto;
+}
+
+/* Prevent inline-code styles from interfering */
+.code-wrapper pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .code-header {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .copy-btn {
+    padding: 0.28rem 0.55rem;
+    font-size: 0.72rem;
+  }
+}
+</style>
