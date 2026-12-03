@@ -1,0 +1,101 @@
+---
+title: "My take on AI generated software"
+description: "Personal opinion on AI generated software, like game recompilations, software clones..."
+pubDate: "Dec 03 2026"
+heroImage: "../../assets/slopware.jpg"
+tags: ["ai", "software", "recompilation", "clone", "cad", "opinion"]
+---
+
+As of today, the latest trend is to ask Claude to make a clone of some random program, and proclaim it's the *"Something killer**".  
+I want to share my personal experience with these tools and my view on the topic.
+
+## Slopware
+
+Slopware is a term that's starting to gain traction among people in the community. It refers to low-quality, hastily produced, messy and, although often times functional, not polished and buggy software.  
+It's one of the many subcategories of **<a href="https://en.wikipedia.org/wiki/AI_slop" target="_blank" rel="noopener noreferrer">
+AI Slop</a>**.  
+
+## Different categories of AI generated software
+
+Before speaking of the legal and moral implications of AI software I think it's a great idea to concrete some examples of different kinds of software.
+
+### "Original" software:
+
+This is an app, a CLI utility, anything really, that someone thinks would be nice or useful, but doesn't exist. Not so long ago if you were a developer you could program your own thing and call it a day, you could even share it with the world, this is how we arrive to <a href="https://en.wikipedia.org/wiki/Free_and_open-source_software" target="_blank" rel="noopener noreferrer">
+FOSS</a>.  
+
+What's changed recently is that now you don't need to be an experienced developer to do the exact same thing. A Claude or Codex subscription and an idea are enough, you just need to give the AI a prompt and magically what only lived in your head minutes earlier is now something tangible.
+
+The problem with all of this is, evidently, that the software the AI produces autonomously it's simply bad. Later I'll speak about the "originality" of the code itself.
+
+### Cloned apps
+
+At this point I don't need to explain what <a href="https://getartcraft.com/" target="_blank" rel="noopener noreferrer">
+Artcraft</a> is.  
+People are using AI to reverse engineer software (usually professional software with sky-high subscriptions) following the <a href="https://en.wikipedia.org/wiki/Clean-room_design" target="_blank" rel="noopener noreferrer">
+Clean-room design principle</a>, making functional clones that are open source and free to use.
+
+### Game recompilations
+
+Also self-explanatory, taking the ROM of a game and recompiling it to run natively on another system. Instead of emulating how the console works (and wasting resources in the process) AI translates the game "instructions" to be understandable by the device as is.  
+A popular recomp project is <a href="https://github.com/zbray/hookshot" target="_blank" rel="noopener noreferrer">
+Hookshot</a> 
+
+## Is it ok?
+
+The answer depends on which side of history you are in.  
+Creative workers that depend on Adobe software for their livelihood will say Artcraft is the best thing to ever happen. After years of **<a href="https://en.wikipedia.org/wiki/Enshittification" target="_blank" rel="noopener noreferrer">
+enshittification</a>** not having to pay 100 euros a month must feel like a breath of fresh air.  
+On the other hand I'm sure Adobe sees Artcraft as the antichrist as it's making them lose a lot of money.
+
+At the publishing date of this post, this is totally legal as long as AI follows clean-room design restrictions, but we all know that what's legal is not always moral. I'll leave it up to you to decide if you think it's ok or not.
+
+## How good is this software?
+
+The majority it's honestly very bad. The very concept of AI Slop and Slopware exist for a reason.  
+As there's an influx of non-developers vibecoding everything, the most common thing is to find apps full of bugs and spaghetti code everywhere you look, although from time to time you find some cherished program that's been developed with care and love alongside the help of one or more agents.
+
+Some of the problems I think of with this new trend are:
+- Lack of programming knowledge by the human authors.
+- Lack of human insight and intuition by the agents.
+- Absence of originality by the AI models.  
+    The reality is that at this point, AI isn't truly creative as a human can be, and everything it does is based on a pool of data from which it has been trained.
+- Agents inability to write good code.  
+    Nowadays, everything is written in <a href="https://rust-lang.org/" target="_blank" rel="noopener noreferrer">
+    Rust</a> mainly because it provides agents with mechanisms to detect errors at compile time, which gives them the ability to iterate very fast. The problem with this iteration is that it builds the app patch after patch and, you end up with shit-code.
+
+The thing is that, even though everything I said is pretty much true, there are some superb AI generated apps out there.
+
+### Figcraft
+
+Out of the Artcraft suite I've only used Figcraft, a clone of **<a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer">
+    Figma</a>**.  
+As a web developer myself I'm more than familiar (although not as proficient as I would like to be) with Figma. The main use I give it is sketching the rough design of the web and designing the style sheet to have an easy to reference guide to follow.  
+Personally I don't use many plugins and advanced functionalities so, for my concrete use case, it works flawlessly.
+
+### Solidcraft
+
+**<a href="https://solidcraft.io/" target="_blank" rel="noopener noreferrer">
+    Solidcraft</a>** is a Fusion360 clone basically. It does some things differently but aims to offer a very close experience.  
+I have mixed feelings about this app. On one hand the workflow is very smooth and intuitive. Lately I've been modeling quite a bit as part of a personal project and the difference in fluidity with <a href="https://www.freecad.org/" target="_blank" rel="noopener noreferrer">
+FreeCAD</a>, which is my main CAD software, it's very notable.  
+But on the other hand the current state of the app makes it unusable for me personally. For example: modeling threads its very easy and works amazing, but the moment you try to give that thread a tolerance to make it 3D-printable the geometry kernel throws an error, that to this day, is unresolved.  
+I think it's a project with real possibilities once it is a bit older and more polished. I even contributed by submitting some bug reports.
+
+### GBA DS
+
+**<a href="https://github.com/kyannon/gba-ds" target="_blank" rel="noopener noreferrer">
+    GBA DS</a>**
+is a Game Boy Advance emulator for dual screen android handhelds. The idea behind this emulator is having 2 instances of the same GBA emulator (mGBA in this case) running simultaneously, one showing the game itself on the top screen and the other showing the map or menus on the bottom screen. All of this to effectively transform GBA games into DS ones.  
+I've recently acquired a Retroid Pocket Duo and it's been a great deal of fun playing Advanced Wars this way.
+
+## Is AI generated software the future?
+
+My personal take is that **yes** it is, with nuances.  
+For it to be really impactful, it will depend not only on AI but also on skilled software developers to design, guide and correct the development of software.
+
+##### Credits
+
+The image used in this post belongs to Russ from <a href="https://retrogamecorps.com/" target="_blank" rel="noopener noreferrer">
+    Retro Game Corps</a>.  
+This is the <a href="https://www.youtube.com/watch?v=3ZxohZhjAkg&t=2s" target="_blank" rel="noopener noreferrer">video</a> from which I extracted the miniature.
